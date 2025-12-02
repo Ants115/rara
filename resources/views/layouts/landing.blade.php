@@ -58,43 +58,59 @@
             </div>
         </div>
 
-        <nav class="navbar navbar-expand-md navbar-dark top-nav-collapse default py-0">
-            <div class="container">
-                <a class="navbar-brand" href="/">
-                    <img width="70" src="{{ asset('assets/images/my/logo-black-tp.png') }}" alt="logo">
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
-                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                        <li class="nav-item pe-1">
-                            <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="/">Home</a>
-                        </li>
-                        <li class="nav-item pe-1">
-                            <a class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}"
-                                href="/dashboard">Dashboard</a>
-                        </li>
-                        <li class="nav-item pe-1">
-                            <a class="nav-link {{ request()->is('contact-us') ? 'active' : '' }}"
-                                href="/contact-us">Contact Us</a>
-                        </li>
+       <nav class="navbar navbar-expand-md navbar-dark top-nav-collapse default py-0">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img width="70" src="{{ asset('assets/images/my/removelogo.png') }}" alt="logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    
+                    <li class="nav-item pe-1">
+                        <a class="nav-link {{ request()->is('/') ? 'active' : '' }}" href="/">Home</a>
+                    </li>
 
-                        @if (auth()->check())
-                            <li class="nav-item">
-                                <a class="btn btn-primary" href="/myprofile">{{ auth()->user()->name }}</a>
-                            </li>
-                        @else
-                            <li class="nav-item">
-                                <a class="btn btn-primary" href="/login">Login</a>
-                            </li>
-                        @endif
-                    </ul>
-                </div>
+                    <li class="nav-item pe-1">
+                        <a class="nav-link {{ request()->is('dashboard') ? 'active' : '' }}"
+                            href="/dashboard">Dashboard</a>
+                    </li>
+                    
+                    <li class="nav-item pe-1">
+                        <a class="nav-link" href="/#jurusan">Program Keahlian</a>
+                    </li>
+
+                    <li class="nav-item pe-1">
+                        <a class="nav-link" href="/#alur">Alur Pendaftaran</a>
+                    </li>
+
+                    <li class="nav-item pe-1">
+                        <a class="nav-link {{ request()->is('contact-us') ? 'active' : '' }}"
+                            href="/contact-us">Contact Us</a>
+                    </li>
+                    
+                    @if (auth()->check())
+                        <li class="nav-item">
+                            <a class="btn btn-primary" href="/myprofile">{{ auth()->user()->name }}</a>
+                        </li>
+                    @else
+                        <li class="nav-item pe-1">
+                            <a class="nav-link {{ request()->is('register') ? 'active' : '' }}" href="/register">Daftar</a>
+                        </li>
+                        
+                        <li class="nav-item">
+                            <a class="btn btn-primary" href="/login">Login</a>
+                        </li>
+                    @endif
+                </ul>
             </div>
-        </nav>
+        </div>
+    </nav>
+    
         <!-- [ Pre-loader ] End -->
         @yield('content')
         <footer class="footer bg-dark text-white py-4">
@@ -102,10 +118,9 @@
                 <div class="container">
                     <div class="row">
                         <div class="col-md-4">
-                            <img src="{{ asset('assets/images/my/logo-black-tp.png') }}"
+                            <img src="{{ asset('assets/images/my/logo.jpeg') }}"
                                 alt="Logo Sekolah Harapan Bangsa" class="img-fluid mb-3" style="max-width: 200px;">
-                            <p class="opacity-75">Sekolah Harapan Bangsa berkomitmen untuk mencetak generasi penerus
-                                yang cerdas, kreatif, dan berakhlak mulia melalui pendidikan berkualitas.</p>
+                            <p class="opacity-75">Sekolah Sejahtera Sang juara mewujudkan prestasi peserta didik yang unggul dalam akademik dan non akademik.</p>
                         </div>
                         <div class="col-md-8">
                             <div class="row">
@@ -151,7 +166,7 @@
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col my-1">
-                            <p class="text-white mb-0">© {{ date('Y') }} Sekolah Harapan Bangsa. Hak Cipta
+                            <p class="text-white mb-0">© {{ date('Y') }} Sekolah Sejahtera Sang juara. Hak Cipta
                                 Dilindungi.</p>
                         </div>
                         <div class="col-auto my-1">

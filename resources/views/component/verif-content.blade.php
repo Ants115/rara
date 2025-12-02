@@ -6,7 +6,7 @@
                 <div class="construction-image-block">
                     <div class="row justify-content-center">
                         <div class="col-md-5 col-10">
-                            <img class="img-fluid" src="assets\images\my\verified.png" alt="img">
+                            <img class="img-fluid" src="assets\images\my\verif.jpeg">
                         </div>
                     </div>
                 </div>

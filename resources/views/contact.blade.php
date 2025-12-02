@@ -12,8 +12,7 @@
                 <div class="col-md-8 col-lg-6">
                     <h1 class="text-white display-4">Hubungi <span class="text-primary">Kami</span></h1>
                     <p class="text-white-75 lead">
-                        Silakan hubungi kami untuk pertanyaan, informasi, atau bantuan lebih lanjut terkait proses
-                        pendaftaran siswa baru.
+                       Untuk informasi lebih lanjut mengenai pendaftaran, kegiatan sekolah, atau pertanyaan umum lainnya, silakan hubungi kami melalaui saluran dibawah ini. Kami siap membantu anda 
                     </p>
                 </div>
             </div>

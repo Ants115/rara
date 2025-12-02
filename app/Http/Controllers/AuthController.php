@@ -25,41 +25,37 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
-    public function login(Request $request)
-    {
+public function login(Request $request)
+{
+    // Validate the request data
+    $credentials = $request->only('email', 'password');
+    $remember = $request->has('remember');
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|min:6',
+    ]);
 
-        // Validate the request data
-        $credentials = $request->only('email', 'password');
-        $remember = $request->has('remember'); // akan bernilai true jika dicentang
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|min:6',
-        ]);
+    // Attempt to log the user in
+    if (Auth::attempt($credentials, $remember)) {
+        $request->session()->regenerate();
 
-        // buat agar dia memverifikasi email dulu dari kolom is_verified(boolean)
-        // tpi kalau yang login  role nya admin, ndk perlu verifikasi
+        $user = Auth::user();
 
-        // $user = User::where('email', $credentials['email'])->first();
-        // if ($user->role != 'admin' && !$user->is_verified) {
-        //     return back()->withErrors([
-        //         'verify_email' => 'Email belum diverifikasi. silahkan hubugi Admin',
-        //     ]);
-        // }
-
-
-        // Attempt to log the user in
-        if (Auth::attempt($credentials, $remember)) {
-            $request->session()->regenerate();
-
-            return redirect()->intended('dashboard');
+        // 💡 PERBAIKAN: Arahkan berdasarkan peran
+        if ($user->role === 'admin') {
+            // Arahkan admin ke rute admin utama (misalnya, /verifikasi atau /dashboard)
+            return redirect()->route('admin.verifikasi'); 
         }
 
-        // If authentication fails, redirect back with an error
-        return back()->withErrors([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+        // Arahkan user biasa ke rute dashboard utama user
+        return redirect()->intended('dashboard');
     }
 
+    // If authentication fails, redirect back with an error
+    return back()->withErrors([
+        'email' => 'The provided credentials do not match our records.',
+    ]);
+}
     public function showRegistrationForm()
     {
         return view('auth.register');
@@ -111,7 +107,7 @@ class AuthController extends Controller
         $setResendOtp = 60; // dalam ms / detik
 
 
-        if (session('last_otp_sent') && abs((int)now()->diffInSeconds(session('last_otp_sent'))) <   $setResendOtp) {
+        if (session('last_otp_sent') && abs((int)now()->diffInSeconds(session('last_otp_sent'))) <  $setResendOtp) {
             return back()->withErrors(['otp' => 'Tunggu ' .  $setResendOtp . ' detik sebelum mengirim ulang OTP.']);
         }
 
@@ -176,53 +172,68 @@ class AuthController extends Controller
             return back()->withErrors(['otp' => 'Kode OTP sudah kedaluwarsa.']);
         }
 
-        // Sukses verifikasi
-        $user->is_verified = true;
+        // ==================================================================
+        // !! INI ADALAH PERBAIKANNYA !!
+        // Kita panggil method standar Laravel untuk mengisi 'email_verified_at'
+        // Ini akan membuat @if (!auth()->user()->hasVerifiedEmail()) berfungsi
+        // ==================================================================
+        $user->markEmailAsVerified();
+
+        // Sukses verifikasi (Anda bisa tetap menyimpan kolom kustom Anda)
+        $user->is_verified = true; 
         $user->otp_code = null;
         $user->otp_expires_at = null;
-        $user->save();
+        $user->save(); // Menyimpan perubahan 'markEmailAsVerified' dan 'is_verified'
 
         // Hapus session verifikasi
         session()->forget(['verify_email', 'last_otp_sent']);
 
         // Set session with the registered email
-        $request->session()->flash('registered_email', $request->email);
+        // $request->session()->flash('registered_email', $request->email); // <-- Baris ini sepertinya error, $request->email tidak ada
+        
+        // Cek jika user belum login, maka loginkan
+        if (!Auth::check()) {
+            Auth::login($user);
+        }
 
         return redirect()->route('dashboard')->with('success', 'Email berhasil diverifikasi!');
     }
+    
     // Tampilkan form verifikasi email
     public function showVerifyForm()
     {
-
-
-        // Jika tidak ada session verify_email dan belum login, redirect ke login
-        if (!session('verify_email') || !Auth::check()) {
-            if (Auth::check()) {
-
-                // Jika sudah login, set session verify_email jika belum ada
-                // maka bisa asumsikan , user ini sedang memverifikasi email dari halaman dashboard
-                $user = Auth::user();
-                return $this->sendOtp($user, true);
-            }
-
-            return redirect()->route('login');
+        // Jika user sudah login DAN sudah terverifikasi, lempar ke dashboard
+        if (Auth::check() && Auth::user()->hasVerifiedEmail()) {
+            return redirect()->route('dashboard');
         }
 
+        // Jika user sudah login tapi belum verifikasi (datang dari dashboard)
+        if (Auth::check() && !Auth::user()->hasVerifiedEmail()) {
+            $user = Auth::user();
+            // Cek cooldown sebelum kirim OTP baru
+            $setResendOtp = 60;
+            if (session('last_otp_sent') && abs((int)now()->diffInSeconds(session('last_otp_sent'))) < $setResendOtp) {
+                // Jangan kirim OTP baru, cukup tampilkan halaman dengan cooldown
+            } else {
+                // Kirim OTP baru karena user baru datang ke halaman ini
+                $this->sendOtp($user, false); // false: bukan dari register
+            }
+        }
+        
+        // Jika tidak ada session verify_email DAN belum login, redirect ke login
+        if (!session('verify_email') && !Auth::check()) {
+            return redirect()->route('login');
+        }
 
         // Tidak mengubah session apapun, hanya hitung cooldown dari session
         $cooldown = 0;
         $setResendOtp = 60;
         if (session('last_otp_sent')) {
             $diff = (int)now()->diffInSeconds(session('last_otp_sent'));
-            $cooldown = abs($diff);
+            $cooldown = $setResendOtp - abs($diff); // Hitung sisa cooldown
+            if ($cooldown < 0) $cooldown = 0;
         }
-        // dd((session('last_otp_sent')));
-        // session()->forget('last_otp_sent');
-        // dd($cooldown);
-        // session()->forget(['verify_email', 'last_otp_sent']);
 
-
-        // dd(session('last_otp_sent') && abs((int)now()->diffInSeconds(session('last_otp_sent'))) < 60);
         return view('auth.verify-email', [
             'cooldown' => $cooldown,
             'timeResendOtp' => $setResendOtp
@@ -255,7 +266,8 @@ class AuthController extends Controller
             'provider' => $provider,
             'provider_id' => $socialUser->getId(),
             'avatar' => $socialUser->getAvatar(),
-            'is_verified' => true
+            'is_verified' => true,
+            'email_verified_at' => now() // <-- Tambahan: Pastikan user SSO juga terverifikasi
         ]);
 
         Auth::login($user);
@@ -295,7 +307,7 @@ class AuthController extends Controller
 
         // Kirim email
         Mail::to($request->email)->send(new ResetPasswordMail(
-            $user->name,   // nama user jika ada
+            $user->name,  // nama user jika ada
             $resetLink,
             now()->addMinutes(5)->format('d M Y H:i:s')
         ));

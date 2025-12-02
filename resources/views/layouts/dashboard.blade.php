@@ -1,10 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-    <!-- [Head] start -->
-
     <head>
         <title>@yield('title')</title>
-        <!-- [Meta] -->
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -14,50 +11,35 @@
             content="Mantis, Dashboard UI Kit, Bootstrap 5, Admin Template, Admin Dashboard, CRM, CMS, Bootstrap Admin Template">
         <meta name="author" content="CodedThemes">
 
-        <!-- [Favicon] icon -->
-
         <link rel="icon" href="{{ asset('assets/images/favicon.svg') }}" type="image/x-icon">
-        <!-- [Google Font] Family -->
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&display=swap"
             id="main-font-link">
-        <!-- [Tabler Icons] https://tablericons.com -->
         <link rel="stylesheet" href="{{ asset('assets/fonts/tabler-icons.min.css') }}">
-        <!-- [Feather Icons] https://feathericons.com -->
         <link rel="stylesheet" href="{{ asset('assets/fonts/feather.css') }}">
-        <!-- [Font Awesome Icons] https://fontawesome.com/icons -->
         <link rel="stylesheet" href="{{ asset('assets/fonts/fontawesome.css') }}">
-        <!-- [Material Icons] https://fonts.google.com/icons -->
         <link rel="stylesheet" href="{{ asset('assets/fonts/material.css') }}">
-        <!-- [Template CSS Files] -->
         <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" id="main-style-link">
         <link rel="stylesheet" href="{{ asset('assets/css/style-preset.css') }}">
 
     </head>
-    <!-- [Head] end -->
-    <!-- [Body] Start -->
-
     <body data-pc-preset="preset-1" data-pc-direction="ltr" data-pc-theme="light">
-        <!-- [ Pre-loader ] start -->
         <div class="loader-bg">
             <div class="loader-track">
                 <div class="loader-fill"></div>
             </div>
         </div>
-        <!-- [ Pre-loader ] End -->
-        <!-- [ Sidebar Menu ] start -->
         <nav class="pc-sidebar">
             <div class="navbar-wrapper">
                 <div class="m-header justify-content-center">
-                    <a href="/" class="b-brand text-dark text-capitalize fw-bold">
-                        <!-- ========   Change your logo from here   ============ -->
+                    <a href="{{ route('home') }}" class="b-brand text-dark text-capitalize fw-bold"> 
                         <span class="fs-4">{{ auth()->user()->role }} Dashboard</span>
                     </a>
                 </div>
                 <div class="navbar-content">
                     <ul class="pc-navbar">
                         <li class="pc-item {{ request()->is('dashboard') ? 'active' : '' }}">
-                            <a href="/dashboard" class="pc-link">
+                            <a href="{{ route('dashboard') }}" class="pc-link">
                                 <span class="pc-micon"><i class="ti ti-dashboard"></i></span>
                                 <span class="pc-mtext">Dashboard</span>
                             </a>
@@ -69,17 +51,12 @@
                         @endif
 
 
-
-
                 </div>
             </div>
         </nav>
-        <!-- [ Sidebar Menu ] end --> <!-- [ Header Topbar ] start -->
         <header class="pc-header">
-            <div class="header-wrapper"> <!-- [Mobile Media Block] start -->
-                <div class="me-auto pc-mob-drp">
+            <div class="header-wrapper"> <div class="me-auto pc-mob-drp">
                     <ul class="list-unstyled">
-                        <!-- ======= Menu collapse Icon ===== -->
                         <li class="pc-h-item pc-sidebar-collapse">
                             <a href="#" class="pc-head-link ms-0" id="sidebar-hide">
                                 <i class="ti ti-menu-2"></i>
@@ -113,7 +90,6 @@
                         </li>
                     </ul>
                 </div>
-                <!-- [Mobile Media Block end] -->
                 <div class="ms-auto">
                     <ul class="list-unstyled">
                         <li class="dropdown pc-h-item">
@@ -234,7 +210,7 @@
                                     <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel"
                                         aria-labelledby="drp-t1" tabindex="0">
 
-                                        <a href="/myprofile" class="dropdown-item">
+                                        <a href="{{ route('myprofile') }}" class="dropdown-item"> 
                                             <i class="ti ti-user"></i>
                                             <span>My Profile</span>
                                         </a>
@@ -251,7 +227,7 @@
                                     </div>
                                     <div class="tab-pane fade" id="drp-tab-2" role="tabpanel"
                                         aria-labelledby="drp-t2" tabindex="0">
-                                        <a href="/contact-us" class="dropdown-item">
+                                        <a href="{{ route('contact') }}" class="dropdown-item"> 
                                             <i class="ti ti-help"></i>
                                             <span>Support</span>
                                         </a>
@@ -268,15 +244,9 @@
                 </div>
             </div>
         </header>
-        <!-- [ Header ] end -->
-
-
-
-        <!-- [ Main Content ] start -->
         <div class="pc-container">
             @yield('content')
         </div>
-        <!-- [ Main Content ] end -->
         <footer class="pc-footer">
             <div class="footer-wrapper container-fluid">
                 <div class="row">
@@ -287,18 +257,15 @@
                     </div>
                     <div class="col-auto my-1">
                         <ul class="list-inline footer-link mb-0">
-                            <li class="list-inline-item"><a href="../index.html">Home</a></li>
+                            <li class="list-inline-item"><a href="{{ route('home') }}">Home</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
         </footer>
 
-        <!-- [Page Specific JS] start -->
         <script src="{{ asset('assets/js/plugins/apexcharts.min.js') }}"></script>
         <script src="{{ asset('assets/js/pages/dashboard-default.js') }}"></script>
-        <!-- [Page Specific JS] end -->
-        <!-- Required Js -->
         <script src="{{ asset('assets/js/plugins/popper.min.js') }}"></script>
         <script src="{{ asset('assets/js/plugins/simplebar.min.js') }}"></script>
         <script src="{{ asset('assets/js/plugins/bootstrap.min.js') }}"></script>
@@ -344,6 +311,4 @@
             }
         </script>
     </body>
-    <!-- [Body] end -->
-
-</html>
+    </html>

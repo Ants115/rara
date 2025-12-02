@@ -16,7 +16,8 @@
         .footer { margin-top: 30px; text-align: right; }
     </style>
 </head>
-<body onload="window.print()"> <div class="card">
+<body onload="window.print()">
+    <div class="card">
         <div class="header">
             <div class="logo">SMK SEJAHTERA</div>
             <div class="title">Kartu Bukti Pendaftaran PPDB 2025</div>
@@ -50,7 +51,11 @@
                     </tr>
                     <tr>
                         <td><strong>Jurusan</strong></td>
-                        <td>: {{ $biodata->pilihan_jurusan }}</td>
+                        <td>:
+                            {{ $biodata->jurusan->nama_jurusan
+                                ?? $biodata->jurusan->nama
+                                ?? ' - ' }}
+                        </td>
                     </tr>
                     <tr>
                         <td><strong>Status</strong></td>
@@ -65,11 +70,10 @@
             <br><br><br>
             <p>( Panitia PPDB )</p>
         </div>
-        
+
         <div style="margin-top: 20px; font-size: 12px; text-align: center; font-style: italic;">
             *Simpan kartu ini sebagai bukti pendaftaran yang sah.
         </div>
     </div>
-
 </body>
 </html>

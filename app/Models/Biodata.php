@@ -4,21 +4,30 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Biodata extends Model
 {
     use HasFactory;
 
-    /**
-     * $guarded = [] artinya: "Tidak ada kolom yang dijaga ketat".
-     * Semua kolom boleh diisi secara massal (Mass Assignment) selama validasi di Controller lolos.
-     * Ini jauh lebih praktis daripada menggunakan $fillable untuk puluhan kolom.
-     */
-    protected $guarded = []; 
+    // Biar gampang, semua kolom bisa diisi lewat mass assignment
+    protected $guarded = [];
 
-    // Relasi ke User (Opsional, tapi bagus ada)
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    // Relasi utama ke tabel jurusans
+    public function jurusan(): BelongsTo
+    {
+        // foreign key di tabel biodatas = pilihan_jurusan
+        return $this->belongsTo(Jurusan::class, 'pilihan_jurusan');
+    }
+
+    // Alias, supaya kode lama `$biodata->major` tetap jalan
+    public function major(): BelongsTo
+    {
+        return $this->jurusan();
     }
 }

@@ -15,19 +15,24 @@ class UserSeeder extends Seeder
      * Run the database seeds.
      */
     public function run(): void
-    {
-
-        // default role user
-        DB::table('users')->insert([
+{
+    // default role user
+    DB::table('users')->updateOrInsert(
+        ['email' => 'usersatu@gmail.com'], // kunci unik
+        [
             'name' => 'User Satu',
-            'email' => 'usersatu@gmail.com',
             'password' => Hash::make('password123'),
-        ]);
-        DB::table('users')->insert([
+        ]
+    );
+
+    DB::table('users')->updateOrInsert(
+        ['email' => 'admin@gmail.com'],
+        [
             'name' => 'Admin Satu',
-            'email' => 'admin@gmail.com',
             'role' => 'admin',
             'password' => Hash::make('admin123'),
-        ]);
-    }
+        ]
+    );
+}
+
 }

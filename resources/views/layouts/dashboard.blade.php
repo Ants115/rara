@@ -205,6 +205,13 @@
                                             aria-controls="drp-tab-2" aria-selected="false"><i
                                                 class="ti ti-settings"></i> Setting</button>
                                     </li>
+                                    <li class="nav-item">
+                                        <a href="{{ route('admin.payments.index') }}" class="nav-link">
+                                            <span class="nav-icon"><i class="bi bi-cash-coin"></i></span>
+                                            <span class="nav-text">Pembayaran</span>
+                                        </a>
+                                    </li>
+
                                 </ul>
                                 <div class="tab-content" id="mysrpTabContent">
                                     <div class="tab-pane fade show active" id="drp-tab-1" role="tabpanel"
